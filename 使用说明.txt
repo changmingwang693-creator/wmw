@@ -1,0 +1,35 @@
+Photoshop 图层批量导出 PNG 脚本
+
+文件：
+Export_Each_Layer_To_PNG.jsx
+
+用法：
+1. 打开 Photoshop。
+2. 打开要导出的 PSD 或 PSB。
+3. 点击：文件 > 脚本 > 浏览...
+4. 选择 Export_Each_Layer_To_PNG.jsx。
+5. 选择一个输出文件夹。
+6. 等待完成，每个普通图层会导出成一个 PNG。
+
+默认规则：
+- 会递归导出组里面的普通图层。
+- 隐藏图层也会导出。
+- 图层组本身不会单独导出。
+- PNG 保留透明背景。
+- 不会修改原 PSD。
+
+如果想改规则：
+用文本编辑器打开 Export_Each_Layer_To_PNG.jsx，修改文件开头这几行：
+
+INCLUDE_HIDDEN_LAYERS = true
+改成 false：不导出隐藏图层
+
+EXPORT_GROUPS_AS_PNG = false
+改成 true：图层组本身也导出一张 PNG
+
+TRIM_TRANSPARENT_PIXELS = false
+改成 true：自动裁掉四周透明区域
+
+建议：
+图层重名时，脚本会自动在文件名后面加 _2、_3。
+文件名里不能用的符号会自动替换成下划线。
